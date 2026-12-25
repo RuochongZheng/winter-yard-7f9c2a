@@ -4,6 +4,7 @@ const $=id=>document.getElementById(id),clamp=(a,l,h)=>Math.max(l,Math.min(h,a))
 // World coordinates follow the Blender file. Z points up, +Y leads into the house.
 const canvas=$('world'), gl=canvas.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:false,depth:true,powerPreference:'low-power'});
 const RAW=[[[1,"north",110,426,[-5.94,-0.0191,0,0,0],[15.299999,0.0106,2.74,1,1],772,181],[2,"east",64,234,[5.5009,-12.28,0,0,0],[0.0106,11.309999,2.42,1,1],459,103],[3,"south",80,288,[-5.96,-12.2515,0,0,0],[15.25,0.0106,2.6,1,1],552,126],[3,"west",4,6,[-5.7115,-12.26,0,0,0],[0.00001,12.26,2.22,1,1],47,19],[1,"",8872,46788,[-5.95,-0.623264,-0.05,0,0],[15.31,5.483264,3.825,1,1],44015,17034],[1,"wood",24,36,[-5.98,-0.061,2.615,-4.688082,1.504991],[15.379999,0.122,0.03,10.462585,0.161162],137,29],[1,"inside",24,36,[-5.94,0.01,-0.07,-1.303354,-0.036404],[15.300001,4.849999,0.17,2.332317,1.063596],99,29],[1,"cupboard",42,60,[2.43,0,0.1,-0.055046,0],[0.242,4.86,3.675,1.114679,0.972222],315,37],[1,"store",42,60,[9.108,0,0.1,-0.059633,0],[0.242001,4.86,3.675,1.114679,0.972222],316,37],[1,"front",104,180,[2.66,0.238,0.1,0,0],[6.46,0.012,2.653,1,0.989925],537,82],[1,"back",24,36,[2.66,4.602,0.1,0,0],[6.46,0.028,2.655,1,0.990672],99,29],[1,"door",4,6,[3.105,0.218,0.11,0,0],[0.057,0.99,1.98,1,1],51,19],[2,"",914,2487,[5.28,-12.48,-0.07,-2.917431,-0.029101],[4.02,11.51,3.37,3.770658,0.874142],4770,906],[2,"wood",398,960,[5.375171,-12.32,0.894218,-2.685841,0.024057],[0.302329,11.389999,1.430782,7.7483,1.718052],3446,337],[3,"",8114,15726,[-40,-52,-0.49,0,0],[80,88,4.819961,1,1],50955,5768],[3,"wood",480,1284,[-12.217,-15.896,0.005,-4.230264,-0.678324],[21.547001,20.160999,2.927501,10.428572,3.368587],3977,457],[3,"garden",24,36,[-5.76,-12.26,-0.125,0,0],[11.29,12.275,0.125,1,1],99,29],[10,"",1328,6138,[2.659202,1.685697,0.22747,0,0],[3.275798,1.788303,2.983051,1,1],6729,2307],[10,"wood",96,324,[2.684,3.227,1.961,1.513562,0.847752],[0.056,0.166,0.17,0.115646,0.219287],1105,131],[11,"",147,636,[2.688367,4.517001,0.849963,0,0],[3.213248,0.08398,1.780067,1,1],1295,249],[11,"left",471,2814,[3.341009,4.543365,1.064891,0,0],[0.327722,0.033557,1.570128,1,1],5643,1105],[11,"wood",288,540,[3.341246,4.547627,2.212059,2.420793,3.004069],[1.521678,0.02589,0.429941,1.803309,4.876118],2470,197],[11,"pines",471,2814,[3.674682,4.543233,1.064912,0,0],[0.890619,0.035231,1.570121,1,1],5366,1059],[11,"right",471,2814,[4.501596,4.492343,1.070931,0,0],[0.411404,0.08596,1.195069,1,1],5738,1091],[12,"joinery",320,480,[2.7325,3.9855,0.25,0.003462,0.004126],[2.815,0.6075,0.859,0.961825,0.817186],2518,177],[12,"wood",1588,5940,[2.7325,3.9855,0.097,-0.405535,-1.225197],[2.815,0.6075,1.012,2.930095,4.128258],16507,2117],[12,"",3027,16884,[2.736548,4.014347,0.312,0,0],[2.8114,0.575962,0.972,1,1],22745,6337],[12,"bird1",4,6,[2.866,4.045,0.327,0,0],[0.324,0.00001,0.514,1,1],47,19],[12,"bird2",4,6,[3.26,4.045,0.327,0,0],[0.324,0.00001,0.514,1,1],47,19],[12,"bird3",4,6,[4.696,4.045,0.327,0,0],[0.324,0.00001,0.514,1,1],47,19],[12,"bird4",4,6,[5.09,4.045,0.327,0,0],[0.324,0.00001,0.514,1,1],47,19],[13,"joinery",648,972,[3.682,3.164,0.096611,0.003327,0.602844],[1.918243,0.994,0.782889,0.990016,0.366622],5429,341],[13,"wood",1687,3780,[3.6665,3.164,0.096611,-0.173295,-0.494503],[1.933743,0.994,0.80346,2.283984,2.369751],16027,1416],[13,"table",16,54,[3.669429,3.261929,0.898773,0,0],[0.929142,0.788142,0.004227,1,1],203,36],[13,"",1007,4746,[3.288018,3.580745,0.1,0,0],[2.474964,0.324695,0.862,1,1],6806,1802],[14,"",2173,11133,[2.6485,0.3345,0.1,0,0],[0.6275,3.6,1.8975,1,1],16292,4065],[14,"label",4,6,[3.273,3.848,1.672,0,0],[0.00001,0.056,0.171,1,1],47,19],[14,"joinery",164,246,[2.673,0.3345,0.1,0.003328,0.00426],[0.5295,2.8615,1.5305,0.949887,0.984021],1236,99],[14,"tiger",4,6,[3.072,1.791,0.103,0,0],[0.00001,0.357,0.347,1,1],47,19],[15,"joinery",648,972,[5.148253,0.226314,0.095,0.003198,0.004126],[3.308747,3.078686,0.792,0.989568,0.975106],5031,341],[15,"wood",767,1428,[5.148253,0.226314,0.095,-0.453994,0.020669],[3.801297,4.351554,1.83006,8.376978,13.577055],7627,505],[15,"",7063,38532,[2.811169,0.257,0.082744,0,0],[6.247467,4.296679,2.879431,1,1],53400,14474],[4,"",416,2352,[-1.232088,0.707813,0.097765,0,0],[1.145176,1.597374,0.808235,0.00001,0.00001],2879,849],[5,"",6450,34395,[-5.721973,-11.99599,-0.007309,0,0],[12.702955,11.92849,2.26293,1,1],41756,12784],[5,"wood",624,1188,[2.601001,-12.217786,0.009,-7.482609,-14.765903],[5.511999,5.195786,1.695846,9.535078,23.812153],4749,420],[6,"",6485,23766,[3.513058,-3.529327,-0.001,0,0],[0.878586,1.694614,1.263163,1,1],45176,8380],[7,"",8759,29382,[5.732084,-3.582,-0.007799,0,0],[2.330917,2.359859,1.963801,1,1],54094,10135],[7,"wood",384,720,[6.260203,-1.694868,0.019698,0.656766,-2.203434],[0.99052,0.295736,1.923604,5.278941,13.345425],3447,257],[201,"",4615,6594,[2.71586,-14.687257,-0.059188,0,0],[5.146235,5.62398,9.112177,0.00001,0.00001],33268,2257],[202,"",4621,6594,[-8.415223,-12.785347,-0.056008,0,0],[5.90544,4.327409,8.472117,0.00001,0.00001],33281,2258],[203,"",4592,6588,[-15.189386,-9.819351,-0.06174,0,0],[11.75943,10.51931,9.509564,0.00001,0.00001],32460,2272],[204,"",4592,6594,[3.686657,1.146863,-0.059832,0,0],[10.038489,9.56979,9.639331,0.00001,0.00001],32530,2259],[205,"",4564,6594,[-7.352103,0.31362,-0.056617,0,0],[8.417622,9.864974,9.257767,0.00001,0.00001],32122,2295],[206,"",4622,6594,[4.564736,-20.837973,-0.056589,0,0],[7.060847,4.881725,10.819818,0.00001,0.00001],32785,2254],[20,"",2200,10524,[-16,-22.135,-0.033,0,0],[32,4.918499,2.303,0.00001,0.00001],13077,3988],[21,"",42504,57807,[-5.768281,-12.082817,-0.01,0,0],[11.177999,12.044043,2.862023,1,1],246565,19603],[210,"",22806,61485,[-5.615225,-10.521306,0.051,0,0],[4.633896,10.288516,0.192469,0.00001,0.00001],183131,20535],[22,"",11810,68772,[-2.457189,-10.756,0.064,0,0],[1.144976,8.044,1.585,1,1],91403,26259],[30,"",6527,32676,[-0.222908,-3.401739,0.004264,0,0],[0.428695,0.512518,1.521134,1,1],53530,12140],[31,"",5592,30813,[-2.605547,-2.45813,0.111468,0,0],[0.925695,0.667652,1.726086,1,1],44841,11349],[31,"wood",176,1044,[-2.639914,-2.225612,0.935227,0,0],[0.131314,0.203521,0.326922,1,1],2200,406],[32,"",6947,36984,[3.209067,2.528913,0.103481,0,0],[0.949866,0.636779,1.740191,1,1],55638,13668],[81,"",24411,45429,[-6.093089,-0.168627,2.672612,0,0],[15.606408,5.197303,1.266334,1,1],172049,17160],[81,"wood",108,264,[-6.085,-0.117,2.6685,-4.242632,0.373827],[15.59,5.094,0.089,10.623379,0.208036],889,105],[84,"",2565,10002,[-10.014999,-14.275,2.546236,0,0],[19.479099,18.880077,1.851568,1,1],15335,3710],[82,"",15137,28563,[5.351181,-12.414041,2.367714,0,0],[4.117809,11.589564,1.078363,1,1],108029,10803],[82,"wood",108,264,[5.403,-12.405,2.3635,-3.002924,0.036842],[4.014,11.58,0.089,8.430212,0.885318],902,105],[83,"",19723,37965,[-6.118679,-16.228798,2.55301,0,0],[15.559013,4.137787,1.126141,1,1],141334,14205],[83,"wood",108,264,[-6.105,-16.177,2.5485,-4.252079,1.534409],[15.540001,4.033999,0.089,11.050432,0.170328],911,105],[84,"wood",548,2340,[2.639417,0.117172,2.562824,0,0],[6.521253,4.60437,1.220604,1,1],5268,853],[41,"step0",1298,2418,[-0.615,-0.243078,-0.006,0,-0.01],[1.23,0.484078,0.093,1,0.956667],11985,1191],[41,"step1",1207,2214,[3.08,-0.242921,-0.006,0,-0.01],[1.12,0.483921,0.108299,1,0.981667],11221,1082],[41,"",3742,21366,[2.824,-0.598489,2.1945,0,0],[1.625,0.590489,0.352,0.00001,0.00001],24965,7942],[50,"",6435,33246,[2.746418,2.1605,0.525,0,0],[0.486582,1.041,1.349,1,1],49103,12832],[501,"",4,6,[3.1804,2.205,1.006,0,0],[0.00001,0.432,0.871,1,1],47,19],[51,"",679,2136,[3.1615,2.685,0.9695,0,0],[0.081554,0.512,0.942,1,1],4198,823],[511,"",4,6,[3.1804,2.725,1.006,0,0],[0.00001,0.432,0.871,1,1],47,19],[52,"sack",3395,20358,[2.661282,1.951,1.703328,0,0],[0.747245,0.747824,0.361484,1,0.996],34899,7725],[52,"",2784,10611,[2.8141,1.782651,0.101,0,0],[0.593516,0.859109,1.745617,1,1],19032,4059]],[[40,"",8390,42699,[2.8305,3.166489,0.233062,0,0],[2.6889,0.989022,0.746815,1,1],51588,15830],[40,"wood",175,720,[3.717843,3.258141,0.855167,0,0],[0.713075,0.001367,0.044724,1,1],1735,277],[410,"",4756,6444,[-5.694288,-12.18807,-0.002107,0,0],[11.197573,12.17742,0.012283,0.00001,0.00001],35516,2737],[42,"",5184,29871,[3.964839,1.84577,0.847918,0,0],[5.142193,1.884921,0.49933,1,1],34627,11294],[53,"",4824,20682,[2.98782,3.474938,0.904,0,0],[2.30436,0.975062,0.488,1,1],32399,7756],[53,"wood",365,1728,[3.6284,4.1434,1.1544,0,0],[0.2712,0.271199,0.0032,1,1],2874,667],[54,"",3964,11670,[3.812413,3.910057,0.946343,0,0],[0.234317,0.436059,0.311455,1,1],34533,4198],[55,"",4334,17262,[-0.579522,-0.62516,0.011023,0,0],[6.009691,0.93716,2.509277,1,1],30692,5866],[56,"",8971,33441,[3.541559,-3.547237,-0.002228,0,0],[0.858383,1.664346,1.068468,1,1],67882,12274],[57,"",1389,2793,[7.0843,0.0453,1.1285,0,0],[1.0514,0.1307,0.9805,1,1],7503,966],[59,"",2034,11166,[2.748783,2.227267,0.981,0,0],[0.380567,0.411163,1.101143,1,1],16871,4344]]];
+RAW.push(...[[[81,"",51073,106782,[-6.093089,-0.168627,2.672612,0,0],[15.606408,5.197303,1.266334,1,1],310173,37361],[82,"",30995,66831,[5.351181,-12.414041,2.367714,0,0],[4.117809,11.589564,1.078363,1,1],192209,23602],[83,"",41587,89526,[-6.118679,-16.228798,2.55301,0,0],[15.559013,4.137787,1.126141,1,1],255883,31445]],[[50,"",20890,105300,[2.746418,2.1605,0.525,0,0],[0.486582,1.041,1.349,1,1],140996,37474],[52,"",7829,33582,[2.8141,1.782651,0.101,0,0],[0.593516,0.859109,1.745617,1,1],47583,12730]]]);
 const floorQ=1.55;
 const vec=(x,y,z)=>[x,y,z],cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],unit=a=>{let n=Math.hypot(...a);return a.map(x=>x/n)};
 const sun=unit([-10,-6.95,5.29]),sr=unit(cross([0,0,1],sun)),su=cross(sun,sr),up=[0,0,1];
@@ -187,8 +188,10 @@ void main(){
  if(z<=58.){
   vec3 a=texture(pic,xy+vec2(px.x,0.)).rgb,b=texture(pic,xy-vec2(px.x,0.)).rgb;
   vec3 e=texture(pic,xy+vec2(0.,px.y)).rgb,f=texture(pic,xy-vec2(0.,px.y)).rgb;
-  vec3 mid=(a+b+e+f)*.25;
-  c=mix(c,mid,clamp(length(a-b)+length(e-f)-.112,0.,.55));
+  // Smooth along the edge, preserving narrow lines and mortar joints.
+  float dx=length(a-b),dy=length(e-f);
+  vec3 mid=mix((a+b)*.5,(e+f)*.5,smoothstep(-.12,.12,dx-dy));
+  c=mix(c,mid,clamp(length(a-b)+length(e-f)-.18,0.,.36));
   float occ=0.;
   float phase=6.2831853*fract(.75487766*gl_FragCoord.x+.56984029*gl_FragCoord.y);vec2 v=vec2(cos(phase),sin(phase));
   for(int i=0;i<3;i++){
@@ -234,8 +237,78 @@ function attachment(w,h,isZ,linear){
  return t
 }
 function checkFbo(){if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('FBO')}
+const connection=navigator.connection,lowDevice=(navigator.deviceMemory||6)<=2||(navigator.hardwareConcurrency||6)<4;
+let constrained=false;
+const slow=()=>constrained||connection&&(connection.saveData||/2g|3g/.test(connection.effectiveType)||connection.downlink<1.5);
+const hd=$('hd'),explicit=new URLSearchParams(location.search).get('hd');
+let high=explicit==='1'||(explicit!=='0'&&!lowDevice&&!slow()),manual=explicit==='1',rest=false,activity=0,lag=0,fast=0,moveCap=1280000;
+const fine={},fineMesh=[],seen=new Set(),visible=new Set(),aniso=gl&&gl.getExtension('EXT_texture_filter_anisotropic');
+function label(){
+ hd.textContent=high?'高清':'流畅';hd.setAttribute('aria-pressed',String(high));
+ hd.title=high?'切换到流畅':'切换到高清'
+}
+label();
+hd.onclick=()=>{
+ high=!high;manual=true;rest=false;activity=0;label();resize();dirty=true;
+ toast(high?'高清 · 逐步加载细节':'流畅 · 节省流量')
+};
+function adjust(t,dt){
+ const moving=!!(target||looking||walking||keys.size||joy.x||joy.y||vx||vy||door!==wantDoor);
+ if(moving){
+  activity=t;
+  lag=dt>.067?lag+1:Math.max(0,lag-1);
+  fast=dt<.045?fast+1:0;
+  if(fast>60&&moveCap<700000){moveCap=980000;fast=0;resize()}
+  if(lag>=9&&moveCap>700000){moveCap=680000;resize()}
+ }
+ const idle=high&&!moving&&t-activity>480;
+ if(idle!==rest){rest=idle;resize()}
+}
+async function improve(key){
+ const mesh=key==='tiles'||key==='cabinet',i=key==='tiles'?2:3;
+ const control=new AbortController(),timeout=setTimeout(()=>control.abort(),12000);
+ try{
+  const response=await fetch('detail/'+(mesh?(i-2)+'.bin':key+'.webp'),{signal:control.signal,priority:'low'});
+  if(!response.ok)throw Error('detail');
+  if(mesh){
+   const bytes=new Uint8Array(await response.arrayBuffer());
+   if(bytes.length!==RAW[i].reduce((n,a)=>n+a[6]+a[7],0))throw Error('size');
+   unpack(i,bytes)
+  }else{
+   const url=URL.createObjectURL(await response.blob()),im=new Image();
+   try{
+    await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url});
+    if(failed||im.width>gl.getParameter(gl.MAX_TEXTURE_SIZE))return;
+    const texture=newTex(true,key==='wood');
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+    gl.generateMipmap(gl.TEXTURE_2D);filter(gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+    if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    if(gl.getError()){gl.deleteTexture(texture);return}
+    fine[key]=texture
+   }finally{URL.revokeObjectURL(url);im.src=''}
+  }
+  dirty=true;canvas.dataset.details=Object.keys(fine).length+'+'+fineMesh.length
+ }finally{clearTimeout(timeout)}
+}
+async function stream(){
+ if(failed)return;
+ if(live&&high&&!document.hidden&&(manual||!slow())){
+  const room=pose.y>0&&pose.x>2.5;
+  const order=room?['inside','pines','table','cupboard','cabinet','wood','joinery','store','front','back']:['north','tiles','east','wood','door','left','right','garden','west','south','front','back'];
+  if(!room&&pose.y < -3 && Math.abs(pose.yaw)<.75)order.splice(7);
+  const key=order.find(k=>!seen.has(k)&&(visible.has(k)||k==='tiles'&&visible.has('north')||k==='cabinet'&&visible.has('cupboard')));
+  if(key){seen.add(key);const begin=performance.now();try{await improve(key)}catch{}if(performance.now()-begin>4500)constrained=true}
+ }
+ setTimeout(stream,slow()?1550:target?450:200)
+}
+
 function resize(){
- let d=Math.min(devicePixelRatio||1,quality,Math.sqrt(650000/innerWidth/innerHeight));
+ const cap=!high?650000:rest?(lowDevice?1450000:3000000):lowDevice?650000:moveCap;
+ const ratio=!high?quality:rest?Math.max(1.35,devicePixelRatio||1):Math.max(1.08,devicePixelRatio||1);
+
+ let d=Math.min(ratio,3,Math.sqrt(cap/innerWidth/innerHeight));
+ if(W===Math.round(innerWidth*d)&&H===Math.round(innerHeight*d))return;
  W=canvas.width=Math.max(1,Math.round(innerWidth*d));H=canvas.height=Math.max(1,Math.round(innerHeight*d));
  gl.bindFramebuffer(gl.FRAMEBUFFER,sceneFbo);
  if(rgb){gl.deleteTexture(rgb);gl.deleteTexture(depth)}
@@ -279,7 +352,7 @@ function unpack(i,bytes){
   added.push({g,name,vao:v,count,low:l.slice(0,3),span:s.slice(0,3),uv:[l[3],l[4],s[3],s[4]]})
  }
  if(gl.getError())throw Error('gpu');
- objects.push(...added);dirty=true
+ (i>1?fineMesh:objects).push(...added);dirty=true
 }
 async function images(bytes){
  let at=0;
@@ -323,13 +396,15 @@ function render(){
  gl.uniform1f(u.exposure,room);gl.uniform1i(u.paint,0);gl.uniform1i(u.shadowTex,1);gl.uniform1i(u.noiseTex,2);gl.uniform1f(u.shadowPx,1.38/SS);
  gl.uniform1i(u.interiorEnv,3);gl.uniform1i(u.yardEnv,4);
  bindTex(1,shadow);bindTex(2,texMap.noise);bindTex(3,texMap.interiorEnv);bindTex(4,texMap.yardEnv);
- for(let o of objects){
+ visible.clear();
+ for(let o of high?objects.concat(fineMesh):objects){
+  if(high&&!o.name&&!fineMesh.includes(o)&&fineMesh.some(m=>m.g===o.g))continue;
   if(o.g===32&&!redSleeve)continue;
   if(o.g===40&&(y<-.1||x>6.7))continue;
   if(o.g===410&&y>.98)continue;
   if(o.g===501||o.g===511)continue;
   if(o.g!==51&&!frustum(o,E,planes))continue;
-  bindTex(0,texMap[o.name]);gl.uniform1f(u.hasTex,o.name?1:0);configure(o,litProg)
+  visible.add(o.name);bindTex(0,high&&fine[o.name]||texMap[o.name]);gl.uniform1f(u.hasTex,o.name?1:0);configure(o,litProg)
  }
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
  bindTex(0,texMap['']);gl.uniform1f(u.hasTex,0);
@@ -598,7 +673,7 @@ function tick(t){
   const dt=Math.min(.11,(t-last)*.001);last=t;
   try{
    if(target||door!==wantDoor||keys.size||joy.x||joy.y||vx||vy||dirty||Math.abs(ground(pose.x,pose.y)+1.56-pose.z)>.0002)physics(dt);
-   if(dirty){render();updateTour()}
+   adjust(t,dt);if(dirty){render();updateTour()}
    if(notice&&t>=notice){notice=0;updateTour()}
   }catch(e){fallback();return}
  }
@@ -618,17 +693,18 @@ function start(){
 }
 async function prepare(){
  if(!gl||!MeshoptDecoder.supported)throw Error('init');
- const data=Promise.all([get('0.bin'),get('paint.bin'),MeshoptDecoder.ready]);
+ const loadStart=performance.now();const data=Promise.all([get('0.bin'),get('paint.bin'),MeshoptDecoder.ready]);
  skyProg=makeProgram(fullVS,skyFS);litProg=makeProgram(modelVS,modelFS);postProg=makeProgram(fullVS,postFS);sunProg=makeProgram(shadowVS,shadowFS);
  sceneFbo=gl.createFramebuffer();
  const [geometry,paint]=await data;
  if(failed)return;
+ if(!manual&&performance.now()-loadStart>6500){high=false;constrained=true;label()}
  unpack(0,geometry);await images(paint);makeShadow();resize();render();
  if(gl.getError()||gl.isContextLost()||failed)throw Error('gpu');
  clearTimeout(timer);
  if(chosen==='yard')start();
  else{mode.hidden=false;mode.textContent='开始走';mode.onclick=start;hint.textContent='准备好了，点右上角从院子走过来'}
- performance.mark('walk-ready');
+ performance.mark('walk-ready');setTimeout(stream,1250);
  setTimeout(()=>get('1.bin').then(bytes=>{if(!failed)unpack(1,bytes)}).catch(()=>{}),950)
 }
 prepare().catch(fallback)
